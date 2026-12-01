@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const p of pages) {
-  test(`renders ${p}`, async ({ page }) => {
+  test(`page ${p} renders`, async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     const res = await page.goto(`http://site.test${p}`);
