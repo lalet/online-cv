@@ -163,3 +163,4 @@ The public use cases are coding agents and assistants that sit idle between turn
 - [Architecture doc](https://github.com/agent-substrate/substrate/blob/main/docs/concepts/architecture.md)
 - [kagent suspend and resume](https://kagent.dev/docs/kagent/latest/about/substrate-runtime/suspend-and-resume/)
 - [Solo.io: how Agent Substrate works](https://www.solo.io/topics/ai-infrastructure/how-google-agent-substrate-works)
+
