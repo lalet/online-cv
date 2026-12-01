@@ -18,7 +18,6 @@ tasks:
     with:
       repository: https://github.com/lalet/online-cv.git
       ref: ${{ init.commit-sha }}
-      github-token: ${{ github.token }}
 
   - key: ruby
     call: ruby/install 2.0.2
