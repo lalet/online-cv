@@ -22,7 +22,7 @@ tasks:
   - key: ruby
     call: ruby/install 2.0.2
     with:
-      ruby-version: 3.3.6
+      ruby-version: 3.3.14
 
   - key: node
     call: nodejs/install 1.2.1
