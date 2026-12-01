@@ -1,0 +1,81 @@
+on:
+  cli:
+    init:
+      commit-sha: ${{ event.git.sha }}
+  github:
+    pull_request:
+      init:
+        commit-sha: ${{ event.git.sha }}
+
+base:
+  image: ubuntu:26.04
+  config: rwx/base 1.2.2
+
+# BENCH_SALT busts the cache from earlier CLI runs so the PR's first run is cold
+tasks:
+  - key: code
+    call: git/clone 2.4.1
+    with:
+      repository: https://github.com/lalet/online-cv.git
+      ref: ${{ init.commit-sha }}
+      github-token: ${{ github.token }}
+
+  - key: ruby
+    call: ruby/install 2.0.2
+    with:
+      ruby-version: 3.3.6
+
+  - key: node
+    call: nodejs/install 1.2.1
+    with:
+      node-version: "24.11.1"
+
+  - key: bundle-install
+    use: [code, ruby]
+    run: bundle install
+    filter: [Gemfile, Gemfile.lock]
+    runner: { cpus: 4, memory: 16gb }
+    env: { BENCH_SALT: pr1 }
+
+  - key: proofer-gem
+    use: ruby
+    run: gem install html-proofer -v 5.2.3
+    runner: { cpus: 4, memory: 16gb }
+    env: { BENCH_SALT: pr1 }
+
+  - key: npm-install
+    use: [code, node]
+    run: npm ci
+    filter: [package.json, package-lock.json]
+    runner: { cpus: 4, memory: 16gb }
+    env: { BENCH_SALT: pr1 }
+
+  - key: browsers
+    use: npm-install
+    run: npx playwright install --with-deps chromium
+    filter: [package.json, package-lock.json]
+    runner: { cpus: 4, memory: 16gb }
+    env: { BENCH_SALT: pr1 }
+
+  - key: build
+    use: [code, ruby, bundle-install]
+    run: |
+      nproc; grep MemTotal /proc/meminfo
+      RUBYOPT=-r./bin/taint-shim.rb bundle exec jekyll build -d ./_site/
+    # only site sources key the build, so test-only edits reuse it
+    filter: [_config.yml, _includes, _layouts, _posts, assets, "*.html", CNAME, favicon.ico, robots.txt, Gemfile, Gemfile.lock, bin/taint-shim.rb]
+    runner: { cpus: 4, memory: 16gb }
+    env: { BENCH_SALT: pr1 }
+
+  - key: proofer
+    use: [build, proofer-gem]
+    run: htmlproofer _site --disable-external --ignore-files "/pr-preview/" --ignore-missing-alt --no-enforce-https --ignore-urls "/favicon.ico/"
+    runner: { cpus: 4, memory: 16gb }
+    env: { BENCH_SALT: pr1 }
+
+  - key: e2e
+    use: [build, browsers]
+    parallel: 4
+    run: npx playwright test tests --workers=4 --shard=$((RWX_PARALLEL_INDEX + 1))/$RWX_PARALLEL_TOTAL
+    runner: { cpus: 4, memory: 16gb }
+    env: { BENCH_SALT: pr1 }

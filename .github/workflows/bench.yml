@@ -1,0 +1,64 @@
+name: Bench
+
+on:
+  pull_request:
+    branches: [rwx-bench-base]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.6"
+          bundler-cache: true
+      - run: |
+          nproc; grep MemTotal /proc/meminfo
+          RUBYOPT=-r./bin/taint-shim.rb bundle exec jekyll build -d ./_site/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+
+  proofer:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.6"
+      - run: gem install html-proofer -v 5.2.3
+      - run: htmlproofer _site --disable-external --ignore-files "/pr-preview/" --ignore-missing-alt --no-enforce-https --ignore-urls "/favicon.ico/"
+
+  e2e:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.11.1"
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        id: pw
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ hashFiles('package-lock.json') }}
+      - if: steps.pw.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.pw.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      - run: npx playwright test tests --workers=4 --shard=${{ matrix.shard }}/4
