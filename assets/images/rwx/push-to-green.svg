@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" font-family="system-ui,-apple-system,sans-serif" font-size="13">
+<rect x="190" y="10" width="14" height="10" fill="#111"/><text x="210" y="19">RWX</text><rect x="260" y="10" width="14" height="10" fill="#b9b9b3"/><text x="280" y="19">GitHub Actions</text>
+<line x1="190.0" x2="190.0" y1="34" y2="362" stroke="#e6e6e2"/><text x="190.0" y="380" text-anchor="middle" fill="#666">0s</text>
+<line x1="350.0" x2="350.0" y1="34" y2="362" stroke="#e6e6e2"/><text x="350.0" y="380" text-anchor="middle" fill="#666">120s</text>
+<line x1="510.0" x2="510.0" y1="34" y2="362" stroke="#e6e6e2"/><text x="510.0" y="380" text-anchor="middle" fill="#666">240s</text>
+<line x1="670.0" x2="670.0" y1="34" y2="362" stroke="#e6e6e2"/><text x="670.0" y="380" text-anchor="middle" fill="#666">360s</text>
+<text x="180" y="62" text-anchor="end">First run (empty cache)</text>
+<rect x="190" y="46" width="86.7" height="13" fill="#111"/><text x="282.7" y="57" fill="#333">65s</text>
+<rect x="190" y="62" width="410.7" height="13" fill="#b9b9b3"/><text x="606.7" y="73" fill="#333">308s</text>
+<text x="180" y="108" text-anchor="end">Empty commit</text>
+<rect x="190" y="92" width="21.3" height="13" fill="#111"/><text x="217.3" y="103" fill="#333">16s</text>
+<rect x="190" y="108" width="344.0" height="13" fill="#b9b9b3"/><text x="540.0" y="119" fill="#333">258s</text>
+<text x="180" y="154" text-anchor="end">Empty commit again</text>
+<rect x="190" y="138" width="21.3" height="13" fill="#111"/><text x="217.3" y="149" fill="#333">16s</text>
+<rect x="190" y="154" width="421.3" height="13" fill="#b9b9b3"/><text x="617.3" y="165" fill="#333">316s</text>
+<text x="180" y="200" text-anchor="end">Blog post edit</text>
+<rect x="190" y="184" width="52.0" height="13" fill="#111"/><text x="248.0" y="195" fill="#333">39s</text>
+<rect x="190" y="200" width="480.0" height="13" fill="#b9b9b3"/><text x="676.0" y="211" fill="#333">360s</text>
+<text x="180" y="246" text-anchor="end">Blog post edit again</text>
+<rect x="190" y="230" width="66.7" height="13" fill="#111"/><text x="262.7" y="241" fill="#333">50s</text>
+<rect x="190" y="246" width="113.3" height="13" fill="#b9b9b3"/><text x="309.3" y="257" fill="#333">85s</text>
+<text x="180" y="292" text-anchor="end">Test file edit</text>
+<rect x="190" y="276" width="44.0" height="13" fill="#111"/><text x="240.0" y="287" fill="#333">33s</text>
+<rect x="190" y="292" width="298.7" height="13" fill="#b9b9b3"/><text x="494.7" y="303" fill="#333">224s</text>
+<text x="180" y="338" text-anchor="end">Gem list edit</text>
+<rect x="190" y="322" width="98.7" height="13" fill="#111"/><text x="294.7" y="333" fill="#333">74s</text>
+<rect x="190" y="338" width="102.7" height="13" fill="#b9b9b3"/><text x="298.7" y="349" fill="#333">77s</text>
+</svg>
